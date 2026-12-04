@@ -256,3 +256,33 @@ streamlit run dashboard/app.py
 - **Ship AIS Telemetry:** [AISstream.io](https://aisstream.io/).
 - **Commodity Prices:** Hass Avocado Board data via Kaggle.
 - **Pipeline Code:** MIT License.
+
+
+
+
+
+MCP defines a standardized framework for integrating AI systems with external data sources and tools.[2] Applications include querying structured databases in plain language.[9]
+
+The protocol distinguishes between MCP hosts, MCP clients and MCP servers. An MCP host is typically an AI agent that interacts with an LLM and requires services from one or more MCP servers. For each of these MCP servers, the MCP host will create a dedicated MCP client that communicates with that server. Client and host will typically run on the same machine, while the MCP servers may be local or remote.[12]
+
+Each server provides one or more tools or resources. Tools might include database access, calculators, or access to code or repositories; a resource might be a document such as an FAQ. The MCP client asks its server for a list of tools and resources the server provides; the server replies with a natural-language description of the capabilities of each tool and the expected format to call the tool. This information is given to the LLM; if the LLM requires the services of one of these tools, the MCP host will instruct the relevant MCP client to call the tool. The MCP server performs the tool action and returns the results, which the MCP host then injects into the LLM conversation.[12] Client and server communicate using the JSON-RPC 2.0 messages.[9]
+
+The protocol was released with software development kits (SDKs) in programming languages including Python, TypeScript, C# and Java and examples of MCP server implementations.[9][13]
+
+The protocol is used in AI-assisted software development tools. Integrated development environments (IDEs), coding platforms such as Replit, and code intelligence tools like Sourcegraph have adopted MCP to grant AI coding assistants real-time access to project context.[6]
+
+MCP Apps is an official extension to the Model Context Protocol built on mcp-ui. While the base MCP specification is restricted to text and structured data, MCP Apps standardizes the delivery of interactive user interfaces—such as dashboards, forms, and data visualizations—from MCP servers to host applications like Claude and ChatGPT.[14]
+
+Adoption
+In March 2025, OpenAI officially adopted the MCP, after having integrated the standard across its products, including the ChatGPT desktop app.[3][2] In September 2025, OpenAI added support for MCP to ChatGPT apps. This allows for third-party access inside ChatGPT.[15]
+
+MCP can be integrated with Microsoft Semantic Kernel, and Azure OpenAI.[16] MCP servers can be deployed to Cloudflare.[17]
+
+In April 2026, the AAIF held the MCP Dev Summit North America in New York City, drawing approximately 1,200 attendees.[18] That same month, Salesforce's Headless 360 platform began routing customer and agent interactions via MCP; in late May, Salesforce reported 4.5 million MCP calls had been processed since launch.[19][20]
+
+By mid-2026, more than 10,000 MCP servers had reportedly been deployed in production, with the protocol's SDKs downloaded over 97 million times per month.[21]
+
+2026-07-28 revision
+On July 28, 2026, MCP's maintainers finalized a major revision of the specification, described by Anthropic technical staff member David Soria Parra as the most substantial change to the protocol since the addition of authorization.[21] The revision removes protocol-level session tracking, making MCP stateless at the protocol layer: information about protocol version, client identity, and capabilities is instead carried in a _meta parameter with each request.[21] The change brings MCP's request model closer to that of Anthropic's own Claude Messages API.[21]
+
+The revision also deprecated several features that had seen limited use, including sampling (allowing a server to request a completion from the client's model) and roots (allowing clients to indicate relevant file-system locations to a server); deprecated features remain functional for a minimum of twelve months.[21] Some previously core functionality, such as the Tasks feature for long-running operations, was moved out of the base protocol and into optional extensions.[21] Not all of the changes are backward compatible, and servers implementing the new revision may not interoperate with older clients without a compatibility layer.[21]
