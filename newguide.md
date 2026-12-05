@@ -341,6 +341,54 @@ dbt test --project-dir weather_dbt --profiles-dir weather_dbt
 streamlit run dashboard/app.py
 ```
 
-The software was originally used as Power Pivot and Power Query in Microsoft Excel. This application was originally conceived by Thierry D'Hers and Amir Netz of the SQL Server Reporting Services team at Microsoft.[13] It was originally designed by Ron George in the summer of 2010 and named Project Crescent.[14] Project Crescent was initially available for public download on 11 July 2011, bundled with SQL Server Codename Denali.[15] Later renamed Power BI it was then unveiled by Microsoft in September 2013 as Power BI for Office 365.[16] The first release of Power BI was based on the Microsoft Excel-based add-ins: Power Query, Power Pivot and Power View. With time, Microsoft also added many additional features like question and answers, enterprise-level data connectivity, and security options via Power BI Gateways.[11] Power BI was first released to the general public on 24 July 2015. It has several versions for desktop, web, and mobile app.[17]
+# Market Pulse: a yfinance + Streamlit dashboard
 
-On 14 April 2015, Microsoft announced that they had acquired the Canadian company Datazen, to "complement Power BI, our cloud-based business analytics service, rounding out our mobile capabilities for customers who need a mobile BI solution implemented on-premises and optimized for SQL Server." [18] Most of the 'visuals' in Power BI started life as Datazen visuals.
+Built by **Satyaki Das**, Classroom Tech · Call / WhatsApp **+91 89818 38547** · [classroomtech.in](https://classroomtech.in)
+
+An interactive market dashboard that pulls live and historical data from Yahoo Finance
+through the [`yfinance`](https://pypi.org/project/yfinance/) package and lets you slice it with
+a sidebar of filters.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Then open http://localhost:8501.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `app.py` | Streamlit UI: sidebar filters and the five tabs |
+| `data.py` | All yfinance calls (`download`, `Ticker.info`, `income_stmt`, `dividends`), cached with `st.cache_data` |
+| `analytics.py` | Indicators (SMA, EMA, Bollinger, RSI, MACD) and risk/return metrics |
+| `branding.py` | Classroom Tech name, contact details, colours and logo paths (edit here to change branding everywhere) |
+| `assets/` | Classroom Tech logos (light for dark backgrounds, dark for white) |
+| `config.py` | Ticker universe (US, India NSE, indices, ETFs, crypto, commodities/FX), periods, intervals |
+| `requirements.txt` | Python dependencies |
+| `.streamlit/config.toml` | Theme |
+| `docs/capture_screenshots.py` | Takes screenshots of each tab (Playwright + Chrome) |
+| `docs/make_pdf.py` | Builds `docs/Market_Pulse_Dashboard.pdf` |
+
+## Filters
+
+1. **Universe**: market, sector, tickers, free-text custom tickers (any Yahoo symbol).
+2. **Time**: preset period (1M to 10Y, YTD) or a custom date range; daily / weekly / monthly bars.
+3. **Chart**: price field, chart type (candlestick, OHLC, line, area), rebase to 100, log scale, indicators.
+4. **Screener**: period-return range, max volatility, min Sharpe, optional "apply to all charts", risk-free rate.
+
+## Tabs
+
+- **Overview**: KPI cards, comparison chart, screener table, period-return bars.
+- **Technicals**: price chart with overlays plus Volume / RSI / MACD panels.
+- **Risk & Returns**: risk-return scatter, correlation heatmap, drawdowns, return histogram, rolling volatility, monthly heatmap.
+- **Fundamentals**: valuation snapshot, metric comparison, annual income statement, dividend history.
+- **Data**: raw OHLCV table with CSV downloads.
+
+Data comes from Yahoo Finance's public endpoints and is meant for research and learning, not trading.
+
