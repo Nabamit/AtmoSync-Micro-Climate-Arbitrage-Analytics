@@ -256,3 +256,77 @@ streamlit run dashboard/app.py
 - **Ship AIS Telemetry:** [AISstream.io](https://aisstream.io/).
 - **Commodity Prices:** Hass Avocado Board data via Kaggle.
 - **Pipeline Code:** MIT License.
+
+
+
+Copilot Search Branding
+
+Like
+
+Dislike
+Yes — you can connect Claude AI to your GitHub repository using its built‑in GitHub integration or via the GitHub MCP server, which allows Claude to read files, analyze code, and (with Claude Code) interact with pull requests.
+Overview of Ways to Connect Claude to GitHub
+Claude supports two official integration methods:
+
+1. Native GitHub Integration (Built‑in)
+This is the simplest method and works on all Claude plans, including Free.
+Capabilities:
+
+Add a GitHub repository to a chat or project.
+Claude can read file names and contents.
+Works with public and private repos (with granted access).
+Does not read commit history, PRs, or issues. 
+deployit.ai
+deployit.ai
+Limitations:
+
+Only sees current file contents.
+No automatic syncing — you must manually re-sync after changes. 
+claude.com
+claude.com
+How to Connect (Native Integration)
+Go to Customize → Connectors in Claude.
+Select GitHub Integration → Connect.
+Authenticate with GitHub.
+In a chat, click + → Add from GitHub.
+Choose a repository or paste its URL.
+Select files/folders and send your message. 
+deployit.ai
+deployit.ai
+2. GitHub MCP Server (Advanced)
+This method gives Claude tool-based access to your repo.
+Capabilities:
+
+Claude can run commands, edit code, and open pull requests (via Claude Code).
+Uses GitHub’s open-source github-mcp-server.
+Supports both remote and local connectors. 
+claude.com
+claude.com
+When to Use MCP
+You want Claude to interact with PRs, issues, or automate workflows.
+You need more than just file reading.
+What Claude Can and Cannot See
+Claude can see:
+
+File names and contents of selected files.
+Current state of the synced branch. 
+claude.com
+claude.com
+Claude cannot see:
+
+Commit history
+Diffs
+Pull requests
+Issues
+Metadata (authors, timestamps, etc.) 
+claude.com
+claude.com
+Connecting to Private Repositories
+If Claude cannot access a private repo:
+
+You may need to grant access via the Claude GitHub App.
+Organization admins may need to approve the request. 
+claude.com
+claude.com
+Summary
+Claude AI can connect to your GitHub repo either through the built‑in GitHub integration (best for reading code) or through the GitHub MCP server (best for deeper automation and code operations).
